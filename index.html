@@ -244,6 +244,7 @@ const SYMPTOMS = (() => {
   ];
 })();
 
+const APP_V = '1.5';
 const KEY = 'lune-data-v1';
 const MOODS = [['joyeuse','😊','Joyeuse'],['calme','😌','Calme'],['amoureuse','🥰','Amoureuse'],['energique','🤩','Pleine d’énergie'],['fatiguee','😴','Fatiguée'],['stressee','😰','Stressée'],['depression','😞','Dépression'],['triste','😢','Triste'],['irritee','🤬','Colère'],['sensible','🥺','Sensible']];
 function moods(){ const hid = S.set.hiddenMoods || []; return MOODS.filter(m => !hid.includes(m[0])).concat((S.set.customMoods || []).map(c => [c.id, c.e, c.l])); }
@@ -639,6 +640,7 @@ function viewSet(){
     <div id="xfer"></div>
     <p class="muted">${Object.keys(S.days).length} jour(s) enregistré(s).</p>
   </section>
+  <p class="muted" style="text-align:center">Lune · version ${APP_V}</p>
   <section class="card"><details><summary>Installer l’appli sur mon téléphone</summary>
     <p><b>iPhone (Safari)</b></p><ol><li>Ouvre ce lien dans Safari.</li><li>Touche le bouton Partager (carré avec une flèche).</li><li>Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li></ol>
     <p><b>Android (Chrome)</b></p><ol><li>Ouvre ce lien dans Chrome.</li><li>Touche le menu ⋮ en haut à droite.</li><li>Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</li></ol>
@@ -698,6 +700,8 @@ function ics(){
 let wipeArmed = false;
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault(), {passive:false});
+let lastTouch = 0;
+document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouch < 350 && !e.target.closest('button,a,input,textarea,select,label,summary,[data-act]')) e.preventDefault(); lastTouch = n; }, {passive:false});
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act],[data-tab]'); if (!b || b.matches('input,textarea,select')) return;
   if (b.dataset.tab){ tab = b.dataset.tab; month = new Date(); render(); scrollTo(0,0); return; }
@@ -859,7 +863,10 @@ if ((S.set.histV||0) < HIST_V){
   if (window.LUNE_HIST) mergeHist(window.LUNE_HIST);
   else fetch('historique.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(d => { const n = mergeHist(d); if (n) toast('Historique ajouté : ' + n + ' jours'); }).catch(() => {});
 }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(r => { document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{});
+  let reloaded = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded) return; reloaded = true; location.reload(); });
+}
 }
 </script>
 </body>
