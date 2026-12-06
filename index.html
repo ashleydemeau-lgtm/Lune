@@ -696,7 +696,7 @@ function ics(){
 }
 let wipeArmed = false;
 document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-act],[data-tab]'); if (!b) return;
+  const b = e.target.closest('[data-act],[data-tab]'); if (!b || b.matches('input,textarea,select')) return;
   if (b.dataset.tab){ tab = b.dataset.tab; month = new Date(); render(); scrollTo(0,0); return; }
   const a = b.dataset.act, k = b.dataset.k, v = b.dataset.v;
   if (a === 'pill'){ const d = day(k); setDay(k, {pill: d.pill ? null : nowHM()}); if (!d.pill) toast('Pilule cochée 💜'); }
