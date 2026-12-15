@@ -370,7 +370,7 @@ function editorHTML(k, only){
     <div class="step"><button class="nav" data-act="sleep" data-k="${k}" data-v="-0.5" aria-label="Moins">−</button><b>${d.sleep != null ? String(d.sleep).replace('.5',' h 30').replace(/^(\d+)$/,'$1 h') : '– h'}</b><button class="nav" data-act="sleep" data-k="${k}" data-v="0.5" aria-label="Plus">+</button></div>
     <div class="chips" style="margin-top:10px">${SLEEPQ.map(([v,l]) => `<button class="chip" data-act="sleepq" data-k="${k}" data-v="${v}" aria-pressed="${d.sleepQ===v}">${l}</button>`).join('')}</div>
     <label class="f">J’ai fait un cauchemar ?</label>
-    <div class="chips" role="group" aria-label="Cauchemar">${NIGHTMARE.map(([v,l]) => `<button class="chip mchip" data-act="nm" data-k="${k}" data-v="${v}" aria-pressed="${d.nm===v}">${v==='peu' ? DECO.cloud : ''}${l}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Cauchemar">${NIGHTMARE.map(([v,l]) => `<button class="chip" data-act="nm" data-k="${k}" data-v="${v}" aria-pressed="${d.nm===v}">${v==='peu' ? DECO.cloud : ''}${l}</button>`).join('')}</div>
     ${d.nm ? `<label class="f" for="nm-${k}">De quoi j’ai rêvé (facultatif)</label><textarea id="nm-${k}" data-act="nmnote" data-k="${k}" placeholder="Ce dont je me souviens…">${esc(d.nmNote)}</textarea>` : ''}
   </section>
   <section class="card c-well">
