@@ -57,6 +57,15 @@ label.f{display:block;margin:10px 0 4px;font-weight:650;font-size:15px}
 /* pilule */
 .face{display:inline-block;vertical-align:middle;flex:none}
 .mchip{display:inline-flex;align-items:center;gap:6px;padding-left:8px}.mchip .face,.mchip .emo{width:28px;height:28px;font-size:22px;line-height:28px;text-align:center}
+.nmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nmopt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:20px;background:var(--bg);border:1.5px solid var(--line);font-size:14px;font-weight:600;line-height:1.15;text-align:center;transition:transform .15s}
+.nmopt .face{width:52px;height:52px}
+.nmopt[aria-pressed=true]{background:linear-gradient(160deg,light-dark(#efe4ff,#3f2a5c),light-dark(#ffe3ef,#5c2443));border-color:#a58ae0;box-shadow:0 6px 16px -10px #8f72d6;transform:scale(1.03);font-weight:800}
+.c-nm{background:linear-gradient(165deg,light-dark(#f3ecff,#2e2340),var(--card,transparent) 70%)}
+.day.nm{background:linear-gradient(160deg,light-dark(#e7dcff,#4a3870),light-dark(#ffe1ee,#5c2443)) !important}
+.day.p2.nm,.day.p3.nm{background:var(--per) !important}
+.day .nmb{position:absolute;top:-6px;right:-6px;filter:drop-shadow(0 2px 3px rgba(120,80,200,.35))}.day .nmb .face{width:22px;height:22px}
+.themebg .day.nm .marks .face{width:34px;height:34px}
 .day .marks .face{width:17px;height:17px}.day .marks .emo{font-size:13px}
 .bl{display:flex;align-items:center;gap:6px}.bl .face,.bl .emo{width:24px;height:24px;font-size:19px;line-height:24px}
 .legend .lg .face{width:18px;height:18px}
@@ -204,6 +213,20 @@ const DECO = (() => {
   const heartP = (x, y, r) => `M${x} ${y + r * .9}C${x - r * 1.6} ${y - r * .1} ${x - r * .9} ${y - r * 1.3} ${x} ${y - r * .4}C${x + r * .9} ${y - r * 1.3} ${x + r * 1.6} ${y - r * .1} ${x} ${y + r * .9}Z`;
   const sv = b => `<svg viewBox="0 0 64 64" class="face" aria-hidden="true">${b}</svg>`;
   const bowAt = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0L-10-7Q-12 0-10 7Z" fill="${c}"/><path d="M0 0L10-7Q12 0 10 7Z" fill="${c}"/><path d="M-2 2l-5 10M2 2l5 10" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle r="3.4" fill="${c}" stroke="#fff" stroke-width="1.2"/></g>`;
+  const nmCloud = kind => {
+    const col = {peu:['#e6dcff','#c9b6f5'], fort:['#cdb8f5','#a58ae0'], reveil:['#b9a2ee','#8f72d6']}[kind];
+    const lash = (x, y, d) => `<path d="M${x + d * 2} ${y}l${d * 2.4} -1.4M${x + d * 2.6} ${y + 1.8}l${d * 2.6} -.2" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`;
+    const eyes = kind === 'peu'
+      ? `<path d="M22 33q3-3 6 0M36 33q3-3 6 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      : `<ellipse cx="25" cy="33" rx="${kind==='reveil'?3:2.4}" ry="${kind==='reveil'?3.6:2.8}" fill="${ink}"/><ellipse cx="39" cy="33" rx="${kind==='reveil'?3:2.4}" ry="${kind==='reveil'?3.6:2.8}" fill="${ink}"/><circle cx="26" cy="32" r=".9" fill="#fff"/><circle cx="40" cy="32" r=".9" fill="#fff"/>${lash(25, 31.5, -1)}${lash(39, 31.5, 1)}`;
+    const mouth = kind === 'peu' ? `<path d="M28 41q2-2 4 0t4 0" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+      : kind === 'fort' ? `<path d="M28 42q4-5 8 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+      : `<ellipse cx="32" cy="42" rx="3.2" ry="4" fill="${ink}"/><ellipse cx="32" cy="43.5" rx="2" ry="1.6" fill="#ff8fb8"/>`;
+    const extra = kind === 'peu' ? `<path d="M46 25q-2 4 0 5q2-1 0-5z" fill="#9fd8ff"/>`
+      : kind === 'fort' ? `<path d="M41 47l-4 7h5l-3 7" stroke="#ff8fb8" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M41 47l-4 7h5l-3 7" stroke="#ffd27a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 49l-2 5M28 50l-2 5" stroke="#9fd8ff" stroke-width="2.6" stroke-linecap="round"/><path d="M53 9v7M53 20v1.5" stroke="#ff5c8d" stroke-width="3" stroke-linecap="round"/>`;
+    return sv(`<path d="M17 47a10 10 0 0 1-2-19.6A13 13 0 0 1 29 14a14 14 0 0 1 22 7.5A12.5 12.5 0 0 1 50 47z" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.6"/>${shine(22, 24, 6, 3)}${eyes}<ellipse cx="19" cy="39" rx="3.5" ry="2" fill="#ff7fa8" opacity=".55"/><ellipse cx="45" cy="39" rx="3.5" ry="2" fill="#ff7fa8" opacity=".55"/>${mouth}${extra}${bowAt(18, 19, '#ff8fb8', .55)}`);
+  };
   return {
     capsule: sv(`<g transform="rotate(-35 32 32)"><path d="M32 21h-11a11 11 0 0 0 0 22h11z" fill="#c9a8ff"/><path d="M32 21h11a11 11 0 0 1 0 22h-11z" fill="#ffc0d6"/><rect x="12" y="24" width="40" height="5" rx="2.5" fill="#fff" opacity=".55"/></g>`),
     capsule2: sv(`<g transform="rotate(30 32 32)"><path d="M32 23h-10a9 9 0 0 0 0 18h10z" fill="#ffe08a"/><path d="M32 23h10a9 9 0 0 1 0 18h-10z" fill="#b8e3ff"/><rect x="15" y="26" width="34" height="4" rx="2" fill="#fff" opacity=".55"/></g>`),
@@ -222,7 +245,9 @@ const DECO = (() => {
     letter: sv(`<rect x="8" y="16" width="48" height="34" rx="5" fill="#fff"/><path d="M8 20l24 18 24-18" stroke="#ffb3cc" stroke-width="3" fill="none"/><path d="${heartP(32, 37, 7)}" fill="#ff5c8d"/>`),
     peach: sv(`<defs><radialGradient id="pg" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".6" stop-color="#ff9f8a"/><stop offset="1" stop-color="#ff6f86"/></radialGradient></defs><path d="M32 18C20 10 6 18 8 34c2 14 14 24 24 24s22-10 24-24c2-16-12-24-24-16z" fill="url(#pg)"/><path d="M32 19q-6 18 0 38" stroke="#e85d7a" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>${shine(20, 28, 5, 3)}<path d="M32 18q-2-8 2-12" stroke="#8a5a3c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M34 12q10-8 18-2q-8 8-18 2z" fill="#7cc98d"/><path d="M34 12q-10-6-16 0q8 6 16 0z" fill="#9bd9a8"/>`),
     bow: sv(`${bowAt(32, 30, '#ff8fb8', 2)}`),
-    cloud: sv(`<path d="M18 44a10 10 0 0 1 1-20 13 13 0 0 1 25-3 10 10 0 0 1 3 23z" fill="#cbbcf0" stroke="#a48fd8" stroke-width="1.5"/>${shine(26, 26, 5, 3)}<path d="M34 42l-5 9h6l-4 9" stroke="#ffd27a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="34" r="1.8" fill="${ink}"/><circle cx="36" cy="34" r="1.8" fill="${ink}"/><path d="M28 39q3-2 6 0" stroke="${ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`),
+    nmpeu: nmCloud('peu'), nmfort: nmCloud('fort'), nmreveil: nmCloud('reveil'),
+    star: sv(`<path d="M32 8l6.5 14 15 1.6-11.3 10.2 3.3 15L32 41l-13.5 7.8 3.3-15L10.5 23.6l15-1.6z" fill="#ffe08a" stroke="#f5c75a" stroke-width="1.5" stroke-linejoin="round"/>${shine(26, 22, 4, 2.5)}`),
+    sleepmask: sv(`<path d="M8 30q2-10 24-10t24 10q-2 12-14 12-6 0-10-5-4 5-10 5-12 0-14-12z" fill="#ffb3cf"/><path d="M8 30q-4-2-4-6M56 30q4-2 4-6" stroke="#ff8fb8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M15 32q5 4 10 0M39 32q5 4 10 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16 34l-2 3M20 35v3M24 34l2 3M40 34l-2 3M44 35v3M48 34l2 3" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>${bowAt(32, 22, '#c9a8ff', .55)}`),
     sparkle: sv(`<path d="M32 6Q32 32 58 32Q32 32 32 58Q32 32 6 32Q32 32 32 6Z" fill="#fff"/>`)
   };
 })();
@@ -245,7 +270,7 @@ const SYMPTOMS = (() => {
   ];
 })();
 
-const APP_V = '1.6';
+const APP_V = '1.7';
 const KEY = 'lune-data-v1';
 const MOODS = [['joyeuse','😊','Joyeuse'],['calme','😌','Calme'],['amoureuse','🥰','Amoureuse'],['energique','🤩','Pleine d’énergie'],['fatiguee','😴','Fatiguée'],['stressee','😰','Stressée'],['depression','😞','Dépression'],['triste','😢','Triste'],['irritee','🤬','Colère'],['sensible','🥺','Sensible']];
 function moods(){ const hid = S.set.hiddenMoods || []; return MOODS.filter(m => !hid.includes(m[0])).concat((S.set.customMoods || []).map(c => [c.id, c.e, c.l])); }
@@ -369,10 +394,13 @@ function editorHTML(k, only){
     <h2>${DECO.moon.replace('class="face"','class="face" style="width:26px;height:26px"')}Sommeil</h2>
     <div class="step"><button class="nav" data-act="sleep" data-k="${k}" data-v="-0.5" aria-label="Moins">−</button><b>${d.sleep != null ? String(d.sleep).replace('.5',' h 30').replace(/^(\d+)$/,'$1 h') : '– h'}</b><button class="nav" data-act="sleep" data-k="${k}" data-v="0.5" aria-label="Plus">+</button></div>
     <div class="chips" style="margin-top:10px">${SLEEPQ.map(([v,l]) => `<button class="chip" data-act="sleepq" data-k="${k}" data-v="${v}" aria-pressed="${d.sleepQ===v}">${l}</button>`).join('')}</div>
-    <label class="f">J’ai fait un cauchemar ?</label>
-    <div class="chips" role="group" aria-label="Cauchemar">${NIGHTMARE.map(([v,l]) => `<button class="chip" data-act="nm" data-k="${k}" data-v="${v}" aria-pressed="${d.nm===v}">${v==='peu' ? DECO.cloud : ''}${l}</button>`).join('')}</div>
-    ${d.nm ? `<label class="f" for="nm-${k}">De quoi j’ai rêvé (facultatif)</label><textarea id="nm-${k}" data-act="nmnote" data-k="${k}" placeholder="Ce dont je me souviens…">${esc(d.nmNote)}</textarea>` : ''}
-  </section>
+  </section>` : ''}${sec('nm') || only === 'well' ? `
+  <section class="card c-nm">
+    <h2>${DECO.nmfort.replace('class="face"','class="face" style="width:30px;height:30px"')}Cauchemars</h2>
+    <p class="muted" style="margin:-4px 0 10px">Cette nuit, j’ai fait un cauchemar ?</p>
+    <div class="nmgrid" role="group" aria-label="Cauchemar">${NIGHTMARE.map(([v,l]) => `<button class="nmopt" data-act="nm" data-k="${k}" data-v="${v}" aria-pressed="${d.nm===v}">${DECO['nm'+v]}<span>${l}</span></button>`).join('')}</div>
+    ${d.nm ? `<label class="f" for="nm-${k}">De quoi j’ai rêvé (facultatif)</label><textarea id="nm-${k}" data-act="nmnote" data-k="${k}" placeholder="Ce dont je me souviens…">${esc(d.nmNote)}</textarea><p class="muted" style="margin:8px 0 0">C’était juste un rêve. Tu es en sécurité 💜</p>` : `<p class="muted" style="margin:10px 0 0">Touche à nouveau pour enlever.</p>`}
+  </section>` : ''}${sec('well') ? `
   <section class="card c-well">
     <h2>${DECO.drop2.replaceAll('#ff8fa3','#8fd0ff').replace('class="face"','class="face" style="width:26px;height:26px"')}Eau <span class="muted" style="font-weight:500">· ${d.water||0} verre${(d.water||0)>1?'s':''}</span></h2>
     <div class="glasses">${Array.from({length:10},(_,i) => `<button class="glass" data-act="water" data-k="${k}" data-v="${i+1}" aria-label="${i+1} verres">${glassSvg(i < (d.water||0))}</button>`).join('')}</div>
@@ -423,7 +451,6 @@ const hideLove = () => S.set.discreet && !revealed;
 const MEALS = [['matin','Petit-déj'],['midi','Déjeuner'],['gouter','Goûter'],['soir','Dîner'],['grignote','Grignotage']];
 const APPETIT = [['peu','Pas très faim'],['normal','Normal'],['beaucoup','Très faim']];
 const NIGHTMARE = [['peu','Un peu flippant'],['fort','Horrible'],['reveil','M’a réveillée']];
-const NM_LABEL = {peu:'un peu flippant', fort:'horrible', reveil:'m’a réveillée'};
 const SLEEPQ = [['mal','Mal dormi'],['ok','Bien'],['super','Super bien']];
 const glassSvg = on => `<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M5 4h22l-3 32H8z" fill="${on ? '#8fd0ff' : 'none'}" stroke="${on ? '#4aa8f0' : 'currentColor'}" stroke-width="2" stroke-linejoin="round" opacity="${on ? 1 : .35}"/>${on ? '<path d="M7 12h18" stroke="#fff" stroke-width="2" opacity=".6"/>' : ''}</svg>`;
 function phraseHTML(){
@@ -490,12 +517,14 @@ function viewCal(){
     if (k === tk) cls += ' today';
     if (show('pill') && d.pill) marks += filter === 'pill' ? DECO.capsule : '<span class="dot" style="background:var(--pill)"></span>';
     if (show('mood') && d.moods && d.moods.length){ const mo = anyMood(d.moods[0]); if (mo) marks += icon(mo); }
-    if (filter === 'well'){ const w = []; if (d.nm) w.push(DECO.cloud); if (d.sleep != null) w.push(DECO.moon); if (d.water) w.push(DECO.drop2.replaceAll('#ff8fa3','#8fd0ff')); if ((d.meals||[]).length || d.food || d.appetit) w.push(DECO.strawberry); marks += w.slice(0,3).map(x => x.replace('class="face"','class="face" style="width:12px;height:12px"')).join(''); }
+    if (filter === 'well'){ const w = []; if (d.nm) w.push(DECO['nm'+d.nm]); if (d.sleep != null) w.push(DECO.moon); if (d.water) w.push(DECO.drop2.replaceAll('#ff8fa3','#8fd0ff')); if ((d.meals||[]).length || d.food || d.appetit) w.push(DECO.strawberry); marks += w.slice(0,3).map(x => x.replace('class="face"','class="face" style="width:12px;height:12px"')).join(''); }
     if (filter === 'grat' && (d.grat||[]).some(Boolean)) marks += DECO.sparkle.replace('fill="#fff"','fill="#ffc94a"');
+    if (d.nm && filter === 'nm'){ cls += ' nm'; marks += DECO['nm'+d.nm]; }
+    let nmb = d.nm && filter === 'all' ? `<span class="nmb">${DECO['nm'+d.nm]}</span>` : '';
     if (show('love') && !hideLove() && d.sex) marks += filter === 'love' ? DECO.heart : '<span class="heart">♥</span>';
-    cells += `<button class="${cls}" data-act="open" data-k="${k}" aria-label="${fmt(parse(k),{day:'numeric',month:'long'})}">${dd}<span class="marks">${marks}</span></button>`;
+    cells += `<button class="${cls}" data-act="open" data-k="${k}" aria-label="${fmt(parse(k),{day:'numeric',month:'long'})}${d.nm ? ', cauchemar' : ''}">${nmb}${dd}<span class="marks">${marks}</span></button>`;
   }
-  const F = [['all','Tout'],['pill','Pilule'],['per','Règles'],['mood','Émotions'],['well','Bien-être'],['grat','Gratitude']].concat(hideLove() ? [] : [['love','Rapports']]);
+  const F = [['all','Tout'],['pill','Pilule'],['per','Règles'],['mood','Émotions'],['well','Bien-être'],['nm','Cauchemars'],['grat','Gratitude']].concat(hideLove() ? [] : [['love','Rapports']]);
   return `<h1>Calendrier</h1><p class="sub">Choisis ce que tu veux noter, puis touche un jour.</p>
   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="q" data-act="search" value="${esc(query)}" placeholder="Rechercher dans mes notes et gratitudes" aria-label="Rechercher"></div>
   <div class="res" id="res">${searchHTML()}</div>
@@ -503,7 +532,7 @@ function viewCal(){
   <section class="card">
     <div class="calhead"><button class="nav" data-act="mprev" aria-label="Mois précédent">‹</button><b>${fmt(first,{month:'long',year:'numeric'})}</b><button class="nav" data-act="mnext" aria-label="Mois suivant">›</button></div>
     <div class="grid">${['L','M','M','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
-    <div class="legend"><span><i class="dot" style="background:var(--per)"></i>Règles</span><span><i class="dot" style="border:2px dashed var(--per)"></i>Prévues</span><span><i class="dot" style="background:var(--pill)"></i>Pilule prise</span><span class="lg">${FACES.joyeuse} Émotion</span><span><b class="heart">♥</b> Rapport</span>${filter === 'well' ? `<span class="lg">${DECO.cloud} Cauchemar</span>` : ''}</div>
+    ${filter === 'nm' ? `<div class="legend">${NIGHTMARE.map(([v,l]) => `<span class="lg">${DECO['nm'+v]} ${l}</span>`).join('')}</div><div class="muted" style="margin-top:8px;text-align:center">${nmMonthLine(y,m)}</div>` : `<div class="legend"><span><i class="dot" style="background:var(--per)"></i>Règles</span><span><i class="dot" style="border:2px dashed var(--per)"></i>Prévues</span><span><i class="dot" style="background:var(--pill)"></i>Pilule prise</span><span class="lg">${FACES.joyeuse} Émotion</span><span><b class="heart">♥</b> Rapport</span>${filter === 'nm' ? '' : `<span class="lg">${DECO.nmfort} Cauchemar</span>`}</div>`}
   </section>`;
 }
 
@@ -531,13 +560,17 @@ function insightsHTML(){
   };
   return `<div class="ins">${line('avant','Juste avant tes règles')}${line('pendant','Pendant tes règles')}</div><p class="muted" style="margin:8px 0 0">Comparé au reste du temps, sur ${total} jours notés.</p>`;
 }
+function nmMonthLine(y,m){
+  const pre = y+'-'+pad2(m+1), n = Object.entries(S.days).filter(([k,d]) => k.startsWith(pre) && d.nm).length;
+  return n ? `${n} nuit${n>1?'s':''} avec un cauchemar ce mois-ci` : 'Aucun cauchemar ce mois-ci ✦ que des nuits douces';
+}
 function nightmareHTML(y,m){
   const pre = y+'-'+pad2(m+1), pm = new Date(y,m-1,1), ppre = pm.getFullYear()+'-'+pad2(pm.getMonth()+1);
   const all = Object.entries(S.days).filter(([,d]) => d.nm), cur = all.filter(([k]) => k.startsWith(pre)), prev = all.filter(([k]) => k.startsWith(ppre)).length;
   if (!all.length) return `<p class="muted" style="margin:0">Aucun cauchemar noté pour l’instant. Tu peux en noter un dans Aujourd’hui, à la carte Sommeil.</p>`;
   const n = cur.length, kinds = {}; cur.forEach(([,d]) => kinds[d.nm] = (kinds[d.nm]||0)+1);
   let out = `<p style="margin:0"><b>${n}</b> nuit${n>1?'s':''} avec un cauchemar ce mois-ci${prev || n ? ` <span class="muted">(${prev} le mois d’avant)</span>` : ''}.</p>`;
-  if (n) out += `<p class="muted" style="margin:6px 0 0">${NIGHTMARE.filter(([v]) => kinds[v]).map(([v]) => `${kinds[v]} ${NM_LABEL[v]}`).join(' · ')}</p>`;
+  if (n){ const mx = Math.max(...Object.values(kinds)); out += `<div style="margin-top:10px">${NIGHTMARE.filter(([v]) => kinds[v]).map(([v,l]) => `<div class="bar"><div class="bl">${DECO['nm'+v]}${l}</div><span style="width:${kinds[v]/mx*100}%;background:#b89cff"></span><em>${kinds[v]}</em></div>`).join('')}</div>`; }
   // émotions de la veille : comparées aux autres jours
   const c = {}, base = {}; let nv = 0, nb = 0;
   for (const [k,d] of Object.entries(S.days)){
@@ -580,7 +613,8 @@ function wrappedHTML(y,m){
     S_('linear-gradient(160deg,#ffd3e4,#e2d2ff)', `${FACES.amoureuse}<h3>Ton mois de ${mName}</h3><p>Petit récap rien que pour toi ✦</p>`),
     S_('linear-gradient(160deg,#fff0c2,#ffd3e4)', top ? `${icon(anyMood(top[0])||['x','💗'])}<h3>Ton émotion du mois : ${esc((anyMood(top[0])||[,,'?'])[2])}</h3><p>${top[1]} jour${top[1]>1?'s':''} sur ${days.filter(([,d])=>d.moods&&d.moods.length).length} notés.</p>` : `${FACES.calme}<h3>Pas encore d’émotions notées</h3><p>Le mois prochain, ton récap sera plein de couleurs.</p>`),
     S_('linear-gradient(160deg,#e2d2ff,#d4ecff)', `${DECO.capsule}<div class="big">${pills}</div><h3>pilules prises</h3><p>${streak() >= 7 ? `Et ${streak()} jours d’affilée sans oubli, bravo !` : 'Chaque jour compte 💜'}</p>`),
-    S_('linear-gradient(160deg,#d4ecff,#d8f5dd)', `${DECO.moon}<h3>${avg(sl) ? `${avg(sl)} h de sommeil en moyenne` : 'Sommeil pas encore noté'}</h3><p>${avg(wa) ? `et ${avg(wa)} verres d’eau par jour 💧` : 'Pense à noter ton eau aussi 💧'}</p>${nms ? `<p style="font-size:15px">${nms} cauchemar${nms>1?'s':''} ce mois-ci. Tu as tenu bon 💜</p>` : ''}`),
+    S_('linear-gradient(160deg,#d4ecff,#d8f5dd)', `${DECO.moon}<h3>${avg(sl) ? `${avg(sl)} h de sommeil en moyenne` : 'Sommeil pas encore noté'}</h3><p>${avg(wa) ? `et ${avg(wa)} verres d’eau par jour 💧` : 'Pense à noter ton eau aussi 💧'}</p>`),
+    ...(nms ? [S_('linear-gradient(160deg,#e2d2ff,#d4ddff)', `${DECO.nmfort}<div class="big">${nms}</div><h3>cauchemar${nms>1?'s':''} ce mois-ci</h3><p>Tu as tenu bon. Les nuits douces reviennent toujours 💜</p>`)] : []),
     S_('linear-gradient(160deg,#ffd9ea,#ffe3d1)', topS ? `${SYMPTOMS.find(x=>x[0]===topS[0])[2]}<h3>Ton symptôme le plus fréquent : ${SYMPTOMS.find(x=>x[0]===topS[0])[1]}</h3><p>${topS[1]} jour${topS[1]>1?'s':''} ce mois-ci. Prends soin de toi.</p>` : `${FACES.joyeuse}<h3>Aucun symptôme noté</h3><p>Un mois tout doux pour ton corps.</p>`),
     S_('linear-gradient(160deg,#fff0c2,#e2d2ff)', grats.length ? `${DECO.sparkle.replace('fill="#fff"','fill="#ffc94a"')}<h3>Un moment de gratitude</h3><p>« ${esc(grats[Math.floor(Math.random()*grats.length)])} »</p><p style="font-size:15px">${grats.length} petites choses notées ce mois-ci.</p>` : `${DECO.flower}<h3>Gratitude</h3><p>Note chaque soir ce qui t’a fait du bien : ça apparaîtra ici.</p>`),
     S_('linear-gradient(160deg,#ffc4d8,#b89cff)', `${FACES.sensible}<h3>À très vite pour le prochain récap</h3><p>${PHRASES[(m*7+y) % PHRASES.length]}</p>`)
@@ -613,7 +647,7 @@ function viewStats(){
   </section>
   <section class="card"><h2>Mes émotions du mois</h2>${bars || '<p class="muted" style="margin:0">Aucune émotion notée ce mois-ci.</p>'}</section>
   <section class="card"><h2>Mes symptômes du mois</h2>${symBars(sc) || '<p class="muted" style="margin:0">Aucun symptôme noté ce mois-ci.</p>'}</section>
-  <section class="card"><h2>${DECO.cloud.replace('class="face"','class="face" style="width:26px;height:26px;vertical-align:-6px;margin-right:6px"')}Mes cauchemars</h2>${nightmareHTML(y,m)}</section>
+  <section class="card"><h2>${DECO.nmfort.replace('class="face"','class="face" style="width:30px;height:30px;vertical-align:-8px;margin-right:6px"')}Mes cauchemars</h2>${nightmareHTML(y,m)}</section>
   <section class="card"><h2>Mes émotions et mon corps</h2>${insightsHTML()}</section>
   <section class="card"><h2>Mon année ${y} en couleurs</h2>${yearHTML(y)}</section>`;
 }
@@ -676,6 +710,7 @@ function viewSet(){
 
 const THEMES = {
   well: {g:['#d4ecff','#e2d2ff','#d8f5dd'], i:['moon','drop2','strawberry','cherries','sparkle','flower','moon','drop2','calme','fatiguee']},
+  nm: {g:['#e2d2ff','#d4ddff','#ffd9ea'], i:['nmpeu','star','moon','nmfort','sparkle','sleepmask','star','nmreveil','moon','sparkle']},
   grat: {g:['#fff0c2','#ffd9ea','#e2d2ff'], i:['sparkle','flower','heart2','joyeuse','sparkle','amoureuse','flower','heartface','sparkle','calme']},
   all: {g:['#ffd3e4','#e2d2ff','#ffe0cc'], i:['amoureuse','capsule','drop','heart','joyeuse','strawberry','calme','peach','blister','sensible','flower','lips']},
   pill: {g:['#e6d8ff','#ffd9ea','#d9ecff'], i:['capsule','blister','pillface','capsule2','moon','capsule','sparkle','blister','capsule2','pillface']},
